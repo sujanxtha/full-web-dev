@@ -1,0 +1,136 @@
+#root {
+    min-height: 100vh;
+}
+
+.header {
+    background-color: #1e293b;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px;
+}
+
+.header nav a {
+    color: white;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+.post-card,
+.post-page article,
+.post-form {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.post-card h3 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+.post-card p,
+.post-page p {
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.post-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.post-form label {
+    font-weight: bold;
+}
+
+.post-form input,
+.post-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+.post-form input:focus,
+.post-form textarea:focus {
+    outline: 2px solid #2563eb;
+    border-color: #2563eb;
+}
+
+.post-form textarea {
+    resize: vertical;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+.post-form button {
+    margin-top: 10px;
+    align-self: flex-start;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.post-actions button {
+    background-color: #dc2626;
+}
+
+.post-actions button:hover {
+    background-color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .container {
+        margin-top: 20px;
+    }
+
+    .post-card,
+    .post-form {
+        padding: 18px;
+    }
+}
