@@ -9,7 +9,7 @@ function PostPage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        axios.get(`http://localhost:3000/api/posts/${id}`)
+        axios.get(`https://workshop06-blog-api.onrender.com/api/posts/${id}`)
             .then((response) => setPost(response.data))
             .catch(() => setError("Failed to load post."));
     }, [id]);
@@ -20,7 +20,7 @@ function PostPage() {
         }
 
         try {
-            await axios.delete(`http://localhost:3000/api/posts/${id}`);
+            await axios.delete(`https://workshop06-blog-api.onrender.com/api/posts/${id}`);
             navigate("/");
         } catch {
             setError("Failed to delete post.");

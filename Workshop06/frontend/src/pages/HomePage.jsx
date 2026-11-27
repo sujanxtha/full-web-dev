@@ -7,7 +7,7 @@ function HomePage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        axios.get("http://localhost:3000/api/posts")
+        axios.get("https://workshop06-blog-api.onrender.com/api/posts")
             .then((response) => setPosts(response.data))
             .catch(() => setError("Failed to load posts."));
     }, []);

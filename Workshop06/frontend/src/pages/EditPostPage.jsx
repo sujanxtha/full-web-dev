@@ -10,7 +10,7 @@ function EditPostPage() {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        axios.get(`http://localhost:3000/api/posts/${id}`)
+        axios.get(`https://workshop06-blog-api.onrender.com/api/posts/${id}`)
             .then((response) => setPost(response.data))
             .catch(() => setError("Failed to load post."));
     }, [id]);
@@ -18,7 +18,7 @@ function EditPostPage() {
     async function handleSubmit(updatedPost) {
         try {
             await axios.put(
-                `http://localhost:3000/api/posts/${id}`,
+                `https://workshop06-blog-api.onrender.com/api/posts/${id}`,
                 updatedPost
             );
             navigate(`/posts/${id}`);

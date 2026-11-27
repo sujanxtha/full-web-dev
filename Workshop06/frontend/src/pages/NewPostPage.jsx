@@ -9,7 +9,7 @@ function NewPostPage() {
 
     async function handleSubmit(post) {
         try {
-            await axios.post("http://localhost:3000/api/posts", post);
+            await axios.post("https://workshop06-blog-api.onrender.com/api/posts", post);
             navigate("/");
         } catch (error) {
             setError(error.response?.data?.message || "Failed to create post.");
