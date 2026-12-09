@@ -1,9 +1,10 @@
+
 import { ArrowPathIcon } from '@heroicons/react/24/outline';
-import clsx from 'clsx';
 import Image from 'next/image';
-import { lusitana } from '@/app/ui/fonts';
-import { LatestInvoice } from '@/app/lib/definitions';
-export default async function LatestInvoices({
+import { lusitana } from '../fonts';
+import type { LatestInvoice } from '../../lib/definitions';
+
+export default function LatestInvoices({
   latestInvoices,
 }: {
   latestInvoices: LatestInvoice[];
@@ -13,50 +14,45 @@ export default async function LatestInvoices({
       <h2 className={`${lusitana.className} mb-4 text-xl md:text-2xl`}>
         Latest Invoices
       </h2>
-      <div className="flex grow flex-col justify-between rounded-xl bg-gray-50 p-4">
-        {/* NOTE: Uncomment this code in Chapter 7 */}
 
-        {/* <div className="bg-white px-6">
-          {latestInvoices.map((invoice, i) => {
-            return (
-              <div
-                key={invoice.id}
-                className={clsx(
-                  'flex flex-row items-center justify-between py-4',
-                  {
-                    'border-t': i !== 0,
-                  },
-                )}
-              >
-                <div className="flex items-center">
-                  <Image
-                    src={invoice.image_url}
-                    alt={`${invoice.name}'s profile picture`}
-                    className="mr-4 rounded-full"
-                    width={32}
-                    height={32}
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold md:text-base">
-                      {invoice.name}
-                    </p>
-                    <p className="hidden text-sm text-gray-500 sm:block">
-                      {invoice.email}
-                    </p>
-                  </div>
+      <div className="flex grow flex-col justify-between rounded-xl bg-gray-50 p-4">
+        <div className="bg-white px-6">
+          {latestInvoices.map((invoice, index) => (
+            <div
+              key={invoice.id}
+              className={`flex items-center justify-between gap-3 py-4 ${
+                index > 0 ? 'border-t border-gray-200' : ''
+              }`}
+            >
+              <div className="flex min-w-0 items-center">
+                <Image
+                  src={invoice.image_url}
+                  alt={`${invoice.name}'s profile picture`}
+                  width={32}
+                  height={32}
+                  className="mr-4 rounded-full"
+                />
+
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold">
+                    {invoice.name}
+                  </p>
+                  <p className="truncate text-sm text-gray-500">
+                    {invoice.email}
+                  </p>
                 </div>
-                <p
-                  className={`${lusitana.className} truncate text-sm font-medium md:text-base`}
-                >
-                  {invoice.amount}
-                </p>
               </div>
-            );
-          })}
-        </div> */}
-        <div className="flex items-center pb-2 pt-6">
-          <ArrowPathIcon className="h-5 w-5 text-gray-500" />
-          <h3 className="ml-2 text-sm text-gray-500 ">Updated just now</h3>
+
+              <p className={`${lusitana.className} shrink-0 text-sm font-medium`}>
+                {invoice.amount}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-2 pt-6 text-sm text-gray-500">
+          <ArrowPathIcon className="h-5 w-5" />
+          <span>Updated just now</span>
         </div>
       </div>
     </div>

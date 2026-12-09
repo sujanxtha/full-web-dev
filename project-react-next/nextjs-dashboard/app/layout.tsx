@@ -1,10 +1,16 @@
-import '@/app/ui/global.css';
-import { inter } from '@/app/ui/fonts';
+
+import './ui/global.css';
+import { inter } from './ui/fonts';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'ACME Financial Dashboard',
-  description: 'Financial dashboard built with Next.js',
+  title: {
+    template: '%s | Acme Dashboard',
+    default: 'Acme Dashboard',
+  },
+  description:
+    'A financial dashboard built with Next.js, PostgreSQL, and authentication.',
+  metadataBase: new URL('https://full-web-dev.vercel.app'),
 };
 
 export default function RootLayout({
